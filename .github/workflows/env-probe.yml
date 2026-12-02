@@ -12,6 +12,3 @@ jobs:
       - run: |
           echo "secret set: ${{ secrets.PROBE_SECRET != '' }}"
           echo '${{ toJSON(vars) }}' | jq -c keys
-      - env:
-          S: ${{ toJSON(secrets) }}
-        run: echo "$S" | jq -c keys
