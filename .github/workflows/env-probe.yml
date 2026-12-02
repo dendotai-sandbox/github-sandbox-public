@@ -1,0 +1,14 @@
+name: env-probe
+on:
+  pull_request:
+    branches: [main]
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    environment:
+      name: check-prod
+      deployment: false
+    steps:
+      - run: echo "secret set: ${{ secrets.PROBE_SECRET != '' }}"; echo '${{ toJSON(vars) }}' | jq -c keys
+      - env: { S: "${{ toJSON(secrets) }}" }
+        run: echo "$S" | jq -c keys
